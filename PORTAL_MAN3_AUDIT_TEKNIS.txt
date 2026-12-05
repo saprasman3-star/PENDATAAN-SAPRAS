@@ -1,0 +1,34 @@
+AUDIT TEKNIS — PORTAL MAN 3 / SARPRAS / SIPKAM
+Tanggal pemeriksaan: 5 Desember 2026
+Mode pemeriksaan: read-only (tidak ada commit, push, deploy, ataupun perubahan data backend).
+
+A. Portal preview
+- Homepage HTML: 13080 bytes.
+- Navigasi anchor internal: 7; anchor rusak: 0 (tidak ada).
+- Tautan app.html terdeteksi dalam homepage: 2.
+- Responsive breakpoint ditemukan: ya.
+- Homepage menandai SIPKAM sebagai integrasi tahap berikutnya, bukan link Web App final.
+
+B. Sarpras source
+- app.html local git blob hash: adf5978880f2236d412c10254505a12a3553f5e5.
+- SHA tersebut cocok dengan hash file index.html GitHub main yang diperiksa.
+- Inline JavaScript sintaks Node check: lulus.
+- API proxy api/sapras.js sintaks Node check: lulus.
+- API live read-only actions referensi, dashboard, dan data merespons dengan payload data.
+
+C. SIPKAM latest source (Library file yang diperiksa)
+- Code.gs size: 19501 bytes; Node syntax check setelah salinan .gs menjadi .js: lulus.
+- Index.html size: 71795 bytes; JavaScript inline syntax check setelah token GAS template diganti neutral: lulus.
+- Struktur source: database terpisah DATABASE ATK dan DATABASE BARANG; sheet AKUN LOGIN SIPKAM; admin allowlist; maksimal 30 item/pengajuan, 3 foto/item, ukuran foto 2 MB.
+- URL deployment Web App SIPKAM tidak dapat diverifikasi dari konteks; deployment source terbaru belum dikonfirmasi. Portal tidak diberi link spekulatif.
+
+D. Isu/risiko yang belum dapat dituntaskan tanpa akses/keputusan deployment
+1. Sarpras auth client-side (localStorage/sessionStorage dan kredensial literal terindikasi) — perlu perancangan autentikasi server-side; perubahan berisiko lockout, maka tidak diubah.
+2. SIPKAM source dan HTML lulus pemeriksaan sintaks lokal, tetapi Apps Script runtime/authorization/Spreadsheet writes/upload Drive belum diuji live.
+3. Integrasi link SIPKAM di homepage membutuhkan URL Web App final yang tepat.
+4. Vercel APPS_SCRIPT_URL terdeteksi sebagai sensitive dan tampil kosong pada metadata read, tetapi live GET read actions bekerja. Jangan overwrite tanpa validasi.
+
+E. Status
+- Paket preview saat ini bukan release siap produksi.
+- Tidak ada file sumber GitHub yang diubah.
+- Tidak ada deployment produksi yang diubah.

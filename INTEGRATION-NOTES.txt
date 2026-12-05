@@ -1,0 +1,19 @@
+PORTAL TERINTEGRASI MAN 3 KOTA BANDA ACEH — PREVIEW
+
+Isi:
+- index.html : Homepage portal publik, profil, visi-misi, statistik, layanan
+- app.html : aplikasi Pendataan Sarana Prasarana existing (salinan dari source)
+- api/sapras.js : API proxy existing, dipertahankan
+- assets/ : logo dan aset existing
+
+Cara preview lokal:
+1. Ekstrak ZIP.
+2. Untuk sekadar melihat Homepage, buka index.html di browser.
+3. Tombol Sarpras di Homepage mengarah ke app.html.
+   Catatan: fungsi API aplikasi biasanya membutuhkan server/deployment Vercel,
+   sehingga membuka app.html langsung sebagai file lokal tidak cukup untuk pengujian penuh.
+
+Catatan penting:
+- Ini paket preview integrasi, bukan deployment.
+- Jangan overwrite deployment live sebelum dites dengan environment dan URL Apps Script yang benar.
+- SIPKAM belum diintegrasikan; tetap modul Apps Script terpisah pada tahap berikutnya.
